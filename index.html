@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소방직무 자소서 키워드 생성기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-5">
+    <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-md">
+        <h1 class="text-2xl font-bold text-red-600 mb-6 text-center">👨‍🚒 소방관 자소서 키워드 연결기</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block font-semibold">나의 핵심 키워드</label>
+                <input id="keyword" type="text" placeholder="예: 책임감, 강철체력, 소통" class="w-full p-2 border rounded">
+            </div>
+            <div>
+                <label class="block font-semibold">주요 경험 (한 줄)</label>
+                <textarea id="exp" placeholder="예: 3년간 운동선수 생활, 응급처치 자격증 취득 등" class="w-full p-2 border rounded h-24"></textarea>
+            </div>
+            <div>
+                <label class="block font-semibold">성격의 장점</label>
+                <input id="strength" type="text" placeholder="예: 위기 상황에서의 평정심" class="w-full p-2 border rounded">
+            </div>
+            
+            <button onclick="generate()" class="w-full bg-red-600 text-white font-bold py-3 rounded hover:bg-red-700 transition">자소서 초안 만들기</button>
+        </div>
+
+        <hr class="my-8">
+
+        <div id="result-area" class="hidden">
+            <h2 class="text-xl font-bold mb-4">✨ 연결된 직무 역량 결과</h2>
+            <div id="result-content" class="bg-gray-50 p-4 border rounded whitespace-pre-wrap leading-relaxed"></div>
+            <button onclick="copyText()" class="mt-4 text-sm text-blue-600 underline">결과 복사하기</button>
+        </div>
+    </div>
+
+    <script>
+        function generate() {
+            const keyword = document.getElementById('keyword').value;
+            const exp = document.getElementById('exp').value;
+            const strength = document.getElementById('strength').value;
+
+            if(!keyword || !exp || !strength) {
+                alert("모든 빈칸을 채워주세요!");
+                return;
+            }
+
+            const result = `
+[소방 직무 역량 연결 초안]
+
+1. 지원 동기 및 포부: 
+"${keyword}"이라는 가치관을 바탕으로 국민의 생명을 지키는 소방의 길을 걷고자 합니다. ${exp} 과정에서 쌓은 역량은 현장에서 동료를 믿고 사선을 넘나드는 소방관의 숙명에 가장 큰 밑거름이 될 것입니다.
+
+2. 성격의 장점과 직무 연관성:
+저의 가장 큰 장점은 "${strength}"입니다. 긴박한 화재 현장이나 구조 상황에서는 냉철한 판단력이 필수적입니다. 저는 이러한 강점을 활용하여 팀의 안전을 확보하고 골든타임을 사수하는 소방관이 되겠습니다.
+
+3. 현장 임무 수행 각오:
+${exp}를 통해 얻은 경험을 바탕으로 어떤 험난한 현장에서도 굴하지 않겠습니다. "${keyword}"의 정신으로 국민이 가장 필요로 하는 순간, 가장 먼저 달려가는 든든한 방패가 되겠습니다.`;
+
+            document.getElementById('result-content').innerText = result;
+            document.getElementById('result-area').classList.remove('hidden');
+        }
+
+        function copyText() {
+            const text = document.getElementById('result-content').innerText;
+            navigator.clipboard.writeText(text);
+            alert("복사되었습니다!");
+        }
+    </script>
+</body>
+</html>
